@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "โปรเจคนี้สร้างเกมได้ใช่มั้ย ผมอยากเรียนเรื่องการ deploy model สร้างเกมมาสอนผมเกมนึง เลือกตัวเกมที่ง่ายที่สุดแล้วเสนอมาได้เลย\nเอาตามคำแนะนำได้เลย สอนเป็นภาษาไทย\nทำให้มันมีหลายๆด่านนะ\nความรู้น้อยเกิน ก่อนเริ่มเกมอยากให้อธิบายว่าอะไรเป็นอะไร ด้วย มันเหมือนไม่ได้เรียนรู้อะไรเลย คือคุณควรจะบอกด้วยว่า INT คืออะไร เปรียบเหมือนอะไร แล้วพอมาเป็น 8 มันต่างจาากเดิมยังไง ตอนนี้ไม่มีอธิบายอะไรเลย ลองแก้ไขและเปลี่ยนเป็นเกมอื่น\n\nทำให้เสร็จ ห้ามถาม",
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "เอาตามคำแนะนำได้เลย สอนเป็นภาษาไทย",
+      "text": "Thai (th) default UI with en and zh-CN locale switching.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R2",
+      "source": "user",
+      "quote": "ก่อนเริ่มเกมอยากให้อธิบายว่าอะไรเป็นอะไร ด้วย มันเหมือนไม่ได้เรียนรู้อะไรเลย คือคุณควรจะบอกด้วยว่า INT คืออะไร เปรียบเหมือนอะไร แล้วพอมาเป็น 8 มันต่างจาากเดิมยังไง",
+      "text": "Pre-stage visual briefing before each stage explaining what each concept is (including what INT and FP are, everyday analogies, and exact bit/VRAM/speed differences for INT8 vs FP16/FP32) plus an always-accessible MLOps glossary.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R3",
+      "source": "user",
+      "quote": "ลองแก้ไขและเปลี่ยนเป็นเกมอื่น",
+      "text": "Bold Comic Card Roguelite gameplay (different genre from the earlier Tower Defense) with card drafting, boss intent reading, and turn-based combat.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R4",
+      "source": "user",
+      "quote": "ทำให้มันมีหลายๆด่านนะ",
+      "text": "Provide 4 progressive boss stages (OOM Titan, Latency Hydra, Drift Phantom, Black Friday Overlord) with stage selection and roguelite card rewards.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R5",
+      "source": "domain",
+      "quote": "ผมอยากเรียนเรื่องการ deploy model สร้างเกมมาสอนผมเกมนึง",
+      "text": "Real ML model serving rules decide outcomes: VRAM/OOM overload penalties, p99 latency ceiling penalties, Canary 10% Drift blocking, and Rollback recovery.",
+      "check": {
+        "kind": "play"
+      }
+    }
+  ]
+}

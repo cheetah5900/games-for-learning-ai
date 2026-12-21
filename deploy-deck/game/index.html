@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="th" data-ga-flow="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deploy Deck</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="top-left">
+        <div class="brand-badge" id="hud-title">DEPLOY DECK</div>
+        <span class="brand-sub" id="hud-subtitle">ศึกการ์ดปล่อยโมเดล AI</span>
+        <div class="stage-tabs" id="stage-tabs" role="tablist"></div>
+        <button type="button" class="comic-btn primary" id="btn-lab-mode">🧪 แล็บ Deploy จริง</button>
+        <button type="button" class="comic-btn danger-btn" id="btn-incident-mode">🚨 เคสจริง (20)</button>
+      </div>
+      <div class="top-right">
+        <button type="button" class="comic-btn warn" id="btn-briefing">💡 บทเรียนด่านนี้</button>
+        <button type="button" class="comic-btn accent" id="btn-glossary">📖 คู่มือคำศัพท์</button>
+        <button type="button" class="comic-btn" id="btn-sound" aria-label="Sound">🔊</button>
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="th">TH</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh-CN">中文</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="arena" id="arena" data-ga-world data-ga-art-stage>
+      <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+      <!-- Player Production Server Hero -->
+      <section class="fighter-panel hero">
+        <div class="panel-head">
+          <span class="panel-title" id="hero-title">เซิร์ฟเวอร์ Production ของคุณ</span>
+          <span class="turn-pill" id="hud-turn">เทิร์น 1</span>
+        </div>
+
+        <div class="sprite-row">
+          <div class="sprite-box" id="hero-sprite">
+            <svg viewBox="0 0 80 80" width="84" height="84">
+              <rect x="14" y="16" width="52" height="54" fill="#20584d" stroke="#241f3a" stroke-width="3"/>
+              <rect x="20" y="24" width="40" height="14" fill="#ffe174" stroke="#241f3a" stroke-width="2.5"/>
+              <circle cx="31" cy="31" r="3.5" fill="#241f3a"/>
+              <circle cx="49" cy="31" r="3.5" fill="#241f3a"/>
+              <rect x="22" y="44" width="36" height="7" fill="#fff8df" stroke="#241f3a" stroke-width="2"/>
+              <rect x="22" y="55" width="36" height="7" fill="#842950" stroke="#241f3a" stroke-width="2"/>
+              <polygon points="40,4 46,16 34,16" fill="#e3a94b" stroke="#241f3a" stroke-width="2.5"/>
+            </svg>
+          </div>
+
+          <div class="bars-col">
+            <div class="meter">
+              <div class="meter-top">
+                <span id="sla-label">SLA (เลือดระบบ)</span>
+                <span id="sla-val">30 / 30</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="sla-bar"></div></div>
+            </div>
+
+            <div class="meter">
+              <div class="meter-top">
+                <span id="vram-label">VRAM การ์ดจอ</span>
+                <span id="vram-val">18 / 24 GB</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="vram-bar"></div></div>
+              <span class="meter-sub" id="vram-sub"></span>
+            </div>
+
+            <div class="meter" id="lat-meter">
+              <div class="meter-top">
+                <span id="lat-label">ความหน่วง p99 Latency</span>
+                <span id="lat-val">70 / 120 ms</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="lat-bar"></div></div>
+              <span class="meter-sub" id="lat-sub"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="badges-row" id="hero-badges"></div>
+      </section>
+
+      <!-- Center Intent & Real-World Behind-the-Scenes Explainer -->
+      <section class="center-col">
+        <div class="intent-bubble">
+          <div class="intent-label" id="intent-prefix">บอสกำลังจะ:</div>
+          <div class="intent-text" id="intent-text"></div>
+        </div>
+        <div class="behind-box">
+          <div class="behind-tag">MLOps Behind the Scenes</div>
+          <div class="behind-text" id="behind-text"></div>
+        </div>
+      </section>
+
+      <!-- Production Boss -->
+      <section class="fighter-panel boss">
+        <div class="panel-head">
+          <span class="panel-title" id="boss-name">OOM TITAN</span>
+          <span class="turn-pill" id="stage-name-pill">ด่าน 1</span>
+        </div>
+
+        <div class="sprite-row">
+          <div class="sprite-box" id="boss-sprite"></div>
+          <div class="bars-col">
+            <div class="meter">
+              <div class="meter-top">
+                <span id="boss-hp-label">ความคืบหน้า Deploy (HP บอส)</span>
+                <span id="boss-hp-val">75 / 75</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill boss" id="boss-hp-bar"></div></div>
+            </div>
+            <div class="meter-sub" id="boss-sub" style="font-size:13px; color: var(--ink);"></div>
+          </div>
+        </div>
+
+        <div class="badges-row" id="boss-tags"></div>
+      </section>
+    </main>
+
+    <!-- Hand & Energy Bar -->
+    <footer class="deck-bar">
+      <div class="energy-col">
+        <span class="energy-title" id="energy-label">⚡ พลังงาน</span>
+        <span class="energy-orb" id="energy-val">3/3</span>
+        <div class="pile-counts">
+          <div id="draw-count">จั่ว 3</div>
+          <div id="discard-count">ทิ้ง 0</div>
+        </div>
+      </div>
+
+      <div class="hand-wrap">
+        <div class="turn-guide" id="turn-guide"></div>
+        <div class="hand-grid" id="hand-grid"></div>
+      </div>
+
+      <div class="end-col">
+        <button type="button" class="end-turn-btn" id="btn-end-turn">จบเทิร์น ⏭</button>
+      </div>
+    </footer>
+
+    <!-- Real-World Incident Simulation Mode -->
+    <section class="incident-view" id="incident-view" hidden>
+      <div class="inc-head-bar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="turn-pill" id="inc-case-pill">เคส 1 / 20</span>
+          <span class="turn-pill" id="inc-score-pill" style="background:var(--success); color:#fff;">แก้ตรงจุด 0 / 20</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="comic-btn warn" id="btn-show-roadmap">🗺 ดูขั้นตอน Deploy</button>
+          <button type="button" class="comic-btn" id="btn-exit-incident">← กลับไปโหมดการ์ด</button>
+        </div>
+      </div>
+
+      <div class="inc-roadmap" id="inc-roadmap">
+        <div class="inc-dossier" style="background:var(--surface);">
+          <h2 class="modal-title" id="roadmap-title"></h2>
+          <p class="modal-lead" id="roadmap-sub"></p>
+        </div>
+        <div class="roadmap-grid" id="roadmap-grid"></div>
+        <div class="modal-footer">
+          <button type="button" class="comic-btn warn" id="btn-roadmap-to-lab">🧪 เปิดแล็บทดลองปรับค่าจริง</button>
+          <button type="button" class="comic-btn primary" id="btn-start-incidents" style="font-size:16px; padding:11px 22px;"></button>
+        </div>
+      </div>
+
+      <div class="inc-main" id="inc-main" hidden>
+        <div class="inc-dots" id="inc-dots"></div>
+        <div class="inc-dossier">
+          <div class="inc-alert-title" id="inc-title"></div>
+          <p class="inc-symptom" id="inc-symptom"></p>
+          <div class="inc-metrics-row">
+            <div class="inc-metric-box" id="inc-before-box">
+              <div class="inc-m-head" id="inc-before-label"></div>
+              <div class="inc-m-vals" id="inc-before-vals"></div>
+            </div>
+            <div class="inc-metric-box after" id="inc-after-box" hidden>
+              <div class="inc-m-head" id="inc-after-label"></div>
+              <div class="inc-m-vals" id="inc-after-vals"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inc-prompt" id="inc-pick-prompt"></div>
+        <div class="inc-choices" id="inc-choices"></div>
+
+        <div class="inc-result" id="inc-result" hidden>
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <div class="inc-verdict" id="inc-verdict"></div>
+            <span class="inc-step-tag" id="inc-step-tag"></span>
+          </div>
+          <p class="inc-feedback" id="inc-feedback"></p>
+          <div class="inc-result-btns">
+            <button type="button" class="comic-btn warn" id="btn-inc-retry"></button>
+            <button type="button" class="comic-btn primary" id="btn-inc-next"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="inc-summary" id="inc-summary" hidden>
+        <h2 class="modal-title" id="inc-finish-title"></h2>
+        <p class="modal-lead" id="inc-finish-score"></p>
+        <div class="bit-chart">
+          <div class="bit-title" id="inc-cheat-title"></div>
+          <div class="cheat-grid" id="inc-cheat-grid"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="comic-btn warn" id="btn-inc-replay"></button>
+          <button type="button" class="comic-btn primary" id="btn-inc-back-cards"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real-World Interactive Deployment Lab -->
+    <section class="lab-view" id="lab-view" hidden>
+      <div class="inc-head-bar">
+        <div>
+          <span class="modal-title" id="lab-title" style="font-size:17px;"></span>
+          <span class="brand-sub" id="lab-subtitle" style="margin-left:8px;"></span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="comic-btn danger-btn" id="btn-lab-to-cases"></button>
+          <button type="button" class="comic-btn" id="btn-exit-lab"></button>
+        </div>
+      </div>
+
+      <div class="lab-steps-bar" id="lab-steps-bar"></div>
+
+      <div class="lab-grid">
+        <div class="lab-controls-panel">
+          <div class="lab-step-head" id="lab-step-head"></div>
+          <p class="lab-step-why" id="lab-step-why"></p>
+          <div class="lab-controls" id="lab-controls"></div>
+          <div class="modal-footer space-between" style="margin-top:auto; padding-top:6px;">
+            <button type="button" class="comic-btn" id="btn-lab-prev"></button>
+            <button type="button" class="comic-btn primary" id="btn-lab-next"></button>
+          </div>
+        </div>
+
+        <div class="lab-terminal-panel">
+          <div class="lab-telemetry" id="lab-telemetry"></div>
+          <div class="lab-term-wrap">
+            <div class="lab-term-title" id="lab-term-title"></div>
+            <pre class="lab-term-code" id="lab-term-code"></pre>
+            <pre class="lab-term-stdout" id="lab-term-stdout" hidden></pre>
+          </div>
+          <div class="lab-insight" id="lab-insight"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pre-Stage Educational Briefing Modal (1 micro-slide at a time) -->
+  <div class="modal-backdrop" id="briefing-modal" hidden>
+    <div class="modal-card briefing-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker" id="brief-kicker">📚 บทเรียนด่าน 1</div>
+          <h2 class="modal-title" id="brief-title"></h2>
+        </div>
+        <div class="step-controls">
+          <span class="turn-pill" id="brief-step-pill">หน้า 1 / 3</span>
+          <button type="button" class="comic-btn" id="btn-skip-brief"></button>
+        </div>
+      </div>
+
+      <div class="slide-body" id="slide-body"></div>
+      <div class="visual-box" id="slide-visual" hidden></div>
+      <div class="bit-chart" id="bit-chart" hidden></div>
+      <div class="slide-tip" id="slide-tip" hidden></div>
+
+      <div class="modal-footer space-between">
+        <button type="button" class="comic-btn" id="btn-prev-slide" hidden></button>
+        <div style="margin-left:auto; display:flex; gap:10px;">
+          <button type="button" class="comic-btn warn" id="btn-next-slide"></button>
+          <button type="button" class="comic-btn primary" id="btn-start-stage" hidden></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Complete Glossary Modal -->
+  <div class="modal-backdrop" id="glossary-modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="glossary-title"></h2>
+        <button type="button" class="comic-btn" id="btn-close-glossary"></button>
+      </div>
+      <div class="glossary-grid" id="glossary-grid"></div>
+    </div>
+  </div>
+
+  <!-- Stage Victory / Defeat Modal -->
+  <div class="modal-backdrop" id="end-modal" hidden>
+    <div class="modal-card" style="width: min(760px, 95%);">
+      <div class="modal-head">
+        <h2 class="modal-title" id="end-title"></h2>
+      </div>
+      <p class="modal-lead" id="end-sub"></p>
+      <div id="reward-section" hidden>
+        <p style="font-weight:800; margin-bottom:8px;" id="reward-prompt"></p>
+        <div class="reward-grid" id="reward-grid"></div>
+      </div>
+      <div id="all-clear-box" class="bit-chart" style="background:#b3e8a6;" hidden></div>
+      <div class="modal-footer">
+        <button type="button" class="comic-btn" id="btn-retry"></button>
+        <button type="button" class="comic-btn primary" id="btn-next-stage" hidden></button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

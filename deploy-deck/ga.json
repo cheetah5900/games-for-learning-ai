@@ -1,0 +1,273 @@
+{
+  "id": "deploy-deck",
+  "title": "Deploy Deck",
+  "version": "0.1.0",
+  "engine": "plain",
+  "genre": "Card Roguelite",
+  "workflow": "roguelite-run",
+  "entry": "game/index.html",
+  "domain": "production ML model serving & deployment",
+  "knowledgeGoal": "Learn quantization (FP32/FP16/INT8), VRAM/OOM, Dynamic Batching vs p99 Latency, Canary Rollout vs Data Drift, and Blue-Green Rollback through pre-stage analogy briefings and 4-stage card combat.",
+  "minutes": 5,
+  "platforms": [
+    "desktop"
+  ],
+  "claims": {
+    "knowledge": true,
+    "agents": true
+  },
+  "style": {
+    "source": "project"
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "look": {
+    "style": "pop-comic",
+    "dimension": "2d",
+    "stylisation": "Bold Comic spot inks, halftone dots and thick graphic contours.",
+    "camera": "Side-on encounter with Production Server Hero vs Production Boss and a 5-card hand below.",
+    "palette": [
+      "#e3a94b",
+      "#ffe174",
+      "#241f3a",
+      "#842950",
+      "#ffffff",
+      "#a7353a",
+      "#20584d",
+      "#553061",
+      "#c7709f"
+    ],
+    "conceit": "MLOps model deployment card battle"
+  },
+  "art": {
+    "line": "code"
+  },
+  "onboarding": {
+    "firstAction": "card-0"
+  },
+  "firstlook": {
+    "zh-CN": {
+      "about": [
+        "山路救援"
+      ],
+      "goal": [
+        "闯过 15 处险地，抵达山屋。"
+      ],
+      "firstAction": [
+        "系安全绳",
+        "第一张工具牌"
+      ],
+      "confirmed": [
+        "安全绳拉稳了。"
+      ],
+      "nextAction": [
+        "清碎石",
+        "用对应的牌应对下一处险情"
+      ]
+    },
+    "en": {
+      "about": [
+        "Deploy Deck",
+        "Trail Rescue",
+        "Mountain rescue"
+      ],
+      "goal": [
+        "Get through 15 hazards to reach the cabin."
+      ],
+      "firstAction": [
+        "Anchor line",
+        "first tool card"
+      ],
+      "confirmed": [
+        "The line held."
+      ],
+      "nextAction": [
+        "Clear stone",
+        "match a card to the next hazard"
+      ]
+    }
+  },
+  "anim": {
+    "cases": [
+      {
+        "id": "opening-card-0",
+        "seed": 1,
+        "prefix": [],
+        "action": "card-0"
+      },
+      {
+        "id": "opening-card-1",
+        "seed": 1,
+        "prefix": [],
+        "action": "card-1"
+      },
+      {
+        "id": "opening-card-2",
+        "seed": 1,
+        "prefix": [],
+        "action": "card-2"
+      },
+      {
+        "id": "opening-card-3",
+        "seed": 1,
+        "prefix": [
+          "card-0"
+        ],
+        "action": "card-3"
+      }
+    ]
+  },
+  "i18n": {
+    "default": "th",
+    "locales": [
+      "th",
+      "en",
+      "zh-CN"
+    ],
+    "dir": "game/i18n",
+    "viewports": {
+      "phone": {
+        "width": 390,
+        "height": 844,
+        "dpr": 3
+      }
+    }
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "properties": {
+        "round": {
+          "type": "integer"
+        },
+        "good": {
+          "type": "integer"
+        },
+        "bad": {
+          "type": "integer"
+        },
+        "target": {
+          "type": "integer"
+        },
+        "enemy": {
+          "type": "integer"
+        },
+        "hp": {
+          "type": "integer"
+        },
+        "intent": {
+          "type": "integer"
+        },
+        "beat": {
+          "type": "integer"
+        },
+        "path": {
+          "type": "integer"
+        },
+        "hazard": {
+          "type": "integer"
+        },
+        "banked": {
+          "type": "integer"
+        },
+        "energy": {
+          "type": "integer"
+        },
+        "draw": {
+          "type": "integer"
+        },
+        "discard": {
+          "type": "integer"
+        },
+        "mode": {
+          "enum": [
+            "route",
+            "fight",
+            "reward"
+          ]
+        },
+        "hand": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "deck": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "relic": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "actionSpace": {
+      "card-0": {},
+      "card-1": {},
+      "card-2": {},
+      "card-3": {},
+      "route-0": {},
+      "route-1": {},
+      "draft-0": {},
+      "draft-1": {},
+      "wait": {}
+    },
+    "seats": {
+      "mode": "turn",
+      "ids": [
+        "player"
+      ]
+    },
+    "tasks": {
+      "difficulties": [
+        0,
+        1,
+        2
+      ],
+      "defaultDifficulty": 2,
+      "scenarios": [
+        "solo"
+      ],
+      "splits": {
+        "train": {
+          "from": 100000,
+          "to": 199999
+        },
+        "heldout": {
+          "from": 400000,
+          "to": 499999
+        },
+        "showcase": {
+          "from": 700000,
+          "to": 709999
+        }
+      }
+    },
+    "capabilities": [
+      {
+        "id": "intent-conditioned-response",
+        "description": "Read a visible threat, preserve health, and draft useful tools for a multi-stage route.",
+        "eval": {
+          "split": "heldout",
+          "scenario": "solo",
+          "metrics": [
+            "verified success",
+            "successful rounds"
+          ]
+        },
+        "leakCheck": "Change unrevealed future rounds and RNG while keeping the current round visible."
+      }
+    ]
+  }
+}
